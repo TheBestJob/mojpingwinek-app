@@ -29,7 +29,7 @@
 | Android baseline build on main (11 Nov) | **PASS — historical** | [Android run #43090312000](https://github.com/TheBestJob/mojpingwinek-app/actions/runs/43090312000) compiled the app. |
 | iOS baseline simulator-target build on main (11 Nov) | **PASS — historical** | [iOS run #43090312068](https://github.com/TheBestJob/mojpingwinek-app/actions/runs/43090312068) compiled the app. |
 | Fresh Android QA branch source tests + APK build (2 Dec) | **PASS** | [Run #46877631907](https://github.com/TheBestJob/mojpingwinek-app/actions/runs/46877631907). |
-| Fresh iOS QA branch source tests + simulator build (2 Dec) | **CHECK RUN** | [Run #46877632360](https://github.com/TheBestJob/mojpingwinek-app/actions/runs/46877632360). This report was created while it was still running; check final result. |
+| Fresh iOS QA branch source tests + simulator build (2 Dec) | **PASS** | [Run #46877632360](https://github.com/TheBestJob/mojpingwinek-app/actions/runs/46877632360). Source checks, XcodeGen, unsigned simulator build and artifact upload all passed. |
 | Offline source/architecture checks | **PASS in Android workflow** | [`tests/test_mobile_readiness.py`](../tests/test_mobile_readiness.py) verifies the main host, backup restrictions, WebKit/Android WebView settings, Firebase ownership rule predicates and Worker JWT verification code. These are **source assertions, not a penetration test**. |
 | Live authentication registration and password reset | **NOT TESTED** | Requires fictional Firebase test accounts and authorized live environment. |
 | Cross-account Firestore access denial | **NOT TESTED** | Must run Firebase emulator-rule tests and controlled real integration verification. |
@@ -126,7 +126,7 @@ Use two new fictional accounts (`A` and `B`) in a **non-production Firebase test
 | Gate | Decision (2 December 2026) |
 | --- | --- |
 | Android source tests and APK compilation | **GO — private engineering tests** |
-| iOS source tests and simulator-target compilation | **Check latest CI run; older main build passed** |
+| iOS source tests and simulator-target compilation | **GO — private engineering tests** |
 | Identical Android/iOS feature version | **NO-GO** |
 | Firebase + worker cross-account authorization tests | **NO-GO, not executed** |
 | Real-device upload/download and form behavior | **NO-GO, not executed** |
