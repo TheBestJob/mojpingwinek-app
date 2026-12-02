@@ -3,6 +3,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'ios/**'
+      - 'tests/**'
+      - 'cloudflare-worker/**'
+      - 'firestore*.rules'
+      - 'storage.rules'
+      - 'v5.2*'
+      - '.github/workflows/android-apk.yml'
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -16,6 +26,8 @@ jobs:
         run: |
           echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+      - name: Run offline Android, iOS and data-isolation source contracts
+        run: python3 -m unittest discover -s tests -v
       - name: Build debug APK
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip -O /tmp/gradle.zip

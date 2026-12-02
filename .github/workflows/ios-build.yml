@@ -6,6 +6,16 @@ on:
       - "ios/**"
       - ".github/workflows/ios-build.yml"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'tests/**'
+      - 'app/**'
+      - 'cloudflare-worker/**'
+      - 'firestore*.rules'
+      - 'storage.rules'
+      - 'v5.2*'
+      - '.github/workflows/ios-build.yml'
 jobs:
   ios:
     runs-on: macos-15
@@ -13,6 +23,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Run offline Android, iOS and data-isolation source contracts
+        run: python3 -m unittest discover -s tests -v
       - name: Show Xcode version
         run: xcodebuild -version
       - name: Install XcodeGen
